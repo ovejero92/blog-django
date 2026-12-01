@@ -6,3 +6,143 @@
 
   {# transformar un valor antes de mostrarlo #}
   {{ x|filtro }} 
+
+  ----------------------------------
+
+Base de datos
+
+Una **base de datos** es un conjunto organizado de información que se almacena de manera estructurada para poder guardar, consultar, 
+modificar, eliminar y administrar datos de forma eficiente.
+
+Podemos pensarla como un sistema que nos permite almacenar información y recuperarla cuando la necesitamos.
+
+Imaginemos que queremos crear una DB para administrar una institución educativa.
+
+Necesitamos almacenar información sobre:
+
+- Alumnos.
+- Profesores.
+- Cursos.
+- Inscripciones.
+- Calificaciones.
+
+Cada uno de estos elementos se va a convertir en una **tabla**. Por ejemplo, la tabla `alumno` podría verse así:
+
+| id | nombre | apellido | email              |
+|----|--------|----------|--------------------|
+| 1  | Ana    | Gómez    | ana@mail.com       |
+| 2  | Juan   | Pérez    | juan@mail.com      |
+| 3  | Lucía  | Díaz     | lucia@mail.com     |
+
+
+ ¿Dónde se almacenan las bases de datos?
+
+Generalmente se utiliza un software especializado llamado **Sistema de Gestión de Bases de Datos** (SGBD o DBMS).
+
+Algunos ejemplos son:
+
+- **MySQL**: muy usado en aplicaciones web.
+- **PostgreSQL**: muy completo, el favorito de muchos proyectos Django.
+- **SQLite**: guarda toda la base en un único archivo. Es la que Django usa por defecto (`db.sqlite3`).
+
+¿Cómo interactuamos con una base de datos?
+
+En las bases de datos relacionales utilizamos un lenguaje llamado **SQL** (Structured Query Language).
+
+Las operaciones básicas se conocen como **CRUD** (Create, Read, Update, Delete):
+
+
+-- Crear una tabla
+CREATE TABLE alumno (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE
+);
+
+
+-- Create: insertar un registro
+INSERT INTO alumno (nombre, apellido, email) VALUES ('Ana', 'Gómez', 'ana@mail.com');
+
+-- Read: consultar
+SELECT * FROM alumno;
+SELECT nombre, email FROM alumno WHERE apellido = 'Gómez';
+
+-- Update: modificar
+UPDATE alumno SET email = 'ana.gomez@mail.com' WHERE id = 1;
+
+
+-- Delete: eliminar
+DELETE FROM alumno WHERE id = 1;
+
+
+Bases de datos relacionales
+
+Una base de datos relacional guarda la información en **tablas** (filas y columnas) que se relacionan entre sí mediante **claves**, 
+y se consulta con SQL.
+
+### Las piezas básicas
+
+- **Tabla**: una entidad, por ejemplo `curso` o `instructor`.
+- **Fila**: un registro de esa tabla, por ejemplo un curso concreto.
+- **Columna**: un atributo con tipo fijo, por ejemplo `titulo` (texto) o `precio` (decimal).
+- **Clave primaria (PK)**: la columna que identifica de forma única cada fila, normalmente `id`.
+- **Clave foránea (FK)**: una columna que apunta a la clave primaria de otra tabla. Así `curso.instructor_id` dice a qué instructor pertenece cada curso, sin repetir los datos del instructor en cada curso.
+
+
+Instalación de MySQL con Docker -- 
+
+1. Crear el contenedor (se ejecuta **por única vez**):
+
+```bash
+docker run -d \
+ --name mysql-server \
+ -e MYSQL_ROOT_PASSWORD='MQW45!ZST' \
+ -e MYSQL_DATABASE=midb \
+ -e MYSQL_USER=coder \
+ -e MYSQL_PASSWORD='coder123' \
+ -p 3306:3306 \
+ -v mysql_data:/var/lib/mysql \
+ mysql:8.0
+```
+
+
+¿Qué es un ORM? (Object-Relational-Mapping)
+
+
+Un **ORM** (*Object-Relational Mapping*, "mapeo objeto-relacional") es una capa de software que se ubica entre nuestro código y 
+la base de datos y hace esa traducción por nosotros:
+
+- **Object**: los objetos de nuestro lenguaje (Python).
+- **Relational**: las tablas de una base de datos relacional.
+- **Mapping**: la correspondencia entre unos y otros.
+
+
+La correspondencia es:
+
+| Base de datos | ORM (Django)       |
+|---------------|--------------------|
+| Tabla         | Clase (modelo)     |
+| Columna       | Atributo (campo)   | 
+| Fila          | Instancia (objeto) |
+
+
+CREATE TABLE post (
+    id              INT AUTO_INCREMENT PRIMARY KEY,
+    titulo          VARCHAR(200) NOT NULL,
+    contenido       TEXT NOT NULL,
+    fecha_creacion  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    estado          VARCHAR(20) NOT NULL DEFAULT 'borrador'
+);
+
+
+class Post(models.Model):
+
+    titulo = models.CharField(max_length=200)
+    contenido = models.TextField()
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    estado = models.CharField(max_length=20)
+
+post1 = Post(titulo="Mi primer post", contenido="Este es mi primer post")
+
+
