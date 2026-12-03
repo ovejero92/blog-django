@@ -16,5 +16,10 @@ class Post(models.Model):
         default=Estado.BORRADOR
     )
 
+    class Meta:
+        ordering = ["-fecha_creacion"]
+
     def __str__(self):
         return self.titulo
+
+

@@ -4,8 +4,8 @@
     <li>
       {{ forloop.counter }}.
       <a href="{% url 'detalle_post' post.id %}">{{ post.titulo|upper }}</a>
-      - {{ post.autor }} - {{ post.fecha | date:"d/m/Y" }}
-      {% if not post.publicado %}<em>(borrador)</em>{% endif %}
+       - {{ post.fecha_creacion|date:"d/m/Y" }}
+      {% if post.estado != "publicado" %}<em>({{ post.get_estado_display }})</em>{% endif %}
     </li>
   {% empty %}
     <li>Todavía no hay posts.</li>

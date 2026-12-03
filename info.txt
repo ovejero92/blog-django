@@ -71,7 +71,6 @@ SELECT nombre, email FROM alumno WHERE apellido = 'Gómez';
 -- Update: modificar
 UPDATE alumno SET email = 'ana.gomez@mail.com' WHERE id = 1;
 
-
 -- Delete: eliminar
 DELETE FROM alumno WHERE id = 1;
 
@@ -126,9 +125,11 @@ La correspondencia es:
 | Columna       | Atributo (campo)   | 
 | Fila          | Instancia (objeto) |
 
+Clave primaria (PK) -> primary key
+clave foranea (FK) -> post.autor_id -> autor.id
 
 CREATE TABLE post (
-    id              INT AUTO_INCREMENT PRIMARY KEY,
+    id              INT AUTO_INCREMENT PRIMARY KEY,  
     titulo          VARCHAR(200) NOT NULL,
     contenido       TEXT NOT NULL,
     fecha_creacion  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -146,3 +147,8 @@ class Post(models.Model):
 post1 = Post(titulo="Mi primer post", contenido="Este es mi primer post")
 
 
+        | SQlite                    |     MySQL                                    |
+modelo  |ya esta embebida en python | Cliente-servidor- conectarnos (puerto 3306) |
+        | Tabla         | Clase (modelo)     |
+        | Columna       | Atributo (campo)   | 
+        | Fila          | Instancia (objeto) |

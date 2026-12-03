@@ -80,6 +80,16 @@ DATABASES = {
     }
 }
 
+# DATABASES = {
+#     'default': {
+#             'ENGINE': 'django.db.backends.mysql',
+#             'NAME': 'midb',
+#             'USER': 'coder',
+#             'PASSWORD':'coder123', -> os.environ.get('DB_PASSWORD')
+#             'HOST':'127.0.0.1',
+#             'PORT':'3306'
+#         }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
