@@ -1,7 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from datetime import date
 from django.http import Http404
 from .models import Post
+from posts.forms import FormPost
 # from django.http import HttpResponse
 
 POSTS = [
@@ -22,6 +23,9 @@ def listar_posts(request):
     return render(request, "posts/lista_posts.html", {"posts": posts})
 
 def detalle_post(request, post_id):
+
+    print("request method:", request.method )
+
     for post in POSTS:
         if post["id"] == post_id:
             return render(request, "posts/detalle_post.html", {"post": post})
@@ -37,3 +41,30 @@ def acerca_de(request):
         "especialidad":"Django"
     }
     return render(request,"posts/acerca_de.html",{"autor":autor})
+
+
+def crear_post(request):
+
+    print("Metodo: ", request.method)
+
+    if request.method == "POST":
+
+        print("datos", request.POST)
+
+        contenido = request.POST.get("contenido")
+        titulo = request.POST.get("titulo")
+        estado = request.POST.get("estado")
+
+        Post.objects.create(
+            titulo=titulo,
+            contenido=contenido,
+            estado=estado
+        )
+
+        return redirect("inicio")
+
+    form = FormPost()
+    return render(request,"posts/crear_post.html", {"form": form})
+
+
+

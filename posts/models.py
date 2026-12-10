@@ -7,7 +7,7 @@ class Post(models.Model):
         PUBLICADO = "publicado", "Publicado"
         ARCHIVADO = "archivado", "Archivado"
 
-    titulo = models.CharField(max_length=200)
+    titulo = models.CharField(max_length=100)
     contenido = models.TextField()
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     estado = models.CharField(
@@ -18,6 +18,7 @@ class Post(models.Model):
 
     class Meta:
         ordering = ["-fecha_creacion"]
+        verbose_name_plural = "Posteos"
 
     def __str__(self):
         return self.titulo
