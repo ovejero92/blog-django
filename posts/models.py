@@ -15,6 +15,8 @@ class Post(models.Model):
         choices=Estado.choices,
         default=Estado.BORRADOR
     )
+    autor = models.CharField( max_length=100 , default="Sin autor")
+    imagen = models.ImageField(upload_to="posts/",null=True, blank=True)
 
     class Meta:
         ordering = ["-fecha_creacion"]

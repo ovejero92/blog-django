@@ -1,0 +1,13 @@
+{% extends "posts/base.html" %}
+
+{% block title %}Borrar | Mi blog{% endblock %}
+
+{% block content %}
+<h2>Borrar publicación</h2>
+<p>¿Seguro que querés borrar <strong>{{ post.titulo }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Sí, borrar</button>
+</form>
+<p><a href="{% url 'detalle_post' post.id %}">No, volver</a></p>
+{% endblock %}

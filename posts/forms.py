@@ -1,6 +1,8 @@
-from django import forms
+# from django import forms
+from django.forms import ModelForm
+from .models import Post
 
-
-class FormPost(forms.Form):
-    titulo = forms.CharField(max_length=100, label="titulo")
-    contenido = forms.CharField(max_length=100, label="Contenido")
+class PostForm(ModelForm):
+    class Meta:
+        model = Post
+        fields = ["titulo","contenido","autor","estado","imagen"]

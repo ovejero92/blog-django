@@ -1,0 +1,10 @@
+{% extends "posts/base.html" %}
+
+{% block title %}Acerca de | Mi blog{% endblock %}
+
+{% block content %}
+<h2>Acerca de</h2>
+<p><strong>{{ autor.nombre }}</strong></p>
+<p>{{ autor.bio }}</p>
+<p>{{ autor.especialidad }}</p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "posts/base.html" %}
+
+{% block title %} {{ accion }} | Mi blog {% endblock %}
+
+{% block content %}
+<h2>{{ accion }}</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Guardar publicación</button>
+
+</form>
+<p><a href="{% url 'lista_posts' %}">Volver al listado</a></p>
+{% endblock %}

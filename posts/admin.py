@@ -11,8 +11,30 @@ admin.site.index_title = "Gestión de contenidos"
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ("titulo", "fecha_creacion", "estado")
-    search_fields = ("titulo", "contenido", "autor")
-    list_filter = ("estado", "fecha_creacion")
+
+    list_display = (
+        "titulo",
+        "autor",
+        "estado",
+        "fecha_creacion",
+        "tiene_imagen",
+    )
+
+    list_display_links = ("titulo",)
+
+    search_fields = (
+        "titulo",
+        "contenido",
+        "autor",
+    )
+
+    list_filter = (
+        "estado",
+        "fecha_creacion",
+    )
+
     list_editable = ("estado",)
 
+    @admin.display(boolean=True, description="Tiene imagen")
+    def tiene_imagen(self, obj):
+        return bool(obj.imagen)
