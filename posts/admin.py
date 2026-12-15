@@ -15,3 +15,4 @@ class PostAdmin(admin.ModelAdmin):
     search_fields = ("titulo", "contenido", "autor")
     list_filter = ("estado", "fecha_creacion")
     list_editable = ("estado",)
+
