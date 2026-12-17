@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Post
+from .models import Post #, Usuario
 # Register your models here.
 
 # admin.site.register(Post)
@@ -7,6 +7,12 @@ from .models import Post
 admin.site.site_header = "Administración de Mi Blog"
 admin.site.site_title = "Panel del Blog"
 admin.site.index_title = "Gestión de contenidos"
+
+
+# @admin.register(Usuario)
+# class UsuarioAdmin(admin.ModelAdmin):
+#     list_display = ("nombre", "email", "fecha_registro")
+#     search_fields = ("nombre", "email")
 
 
 @admin.register(Post)

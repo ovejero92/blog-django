@@ -41,6 +41,8 @@ def acerca_de(request):
     return render(request,"posts/acerca_de.html",{"autor":autor})
 
 def crear_post(request):
+        print("Usuario: ", request.user)
+        
         if request.method == "POST":
              form = PostForm(request.POST , request.FILES)
              if form.is_valid():

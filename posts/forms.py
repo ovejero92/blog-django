@@ -5,4 +5,4 @@ from .models import Post
 class PostForm(ModelForm):
     class Meta:
         model = Post
-        fields = ["titulo","contenido","autor","estado","imagen"]
+        fields = ["titulo","contenido", "autor", "estado","imagen"]
